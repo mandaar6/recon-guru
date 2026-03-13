@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  reconguru:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: reconguru:latest
+    container_name: reconguru
+    volumes:
+      # Results appear on the host
+      - ./outputs:/app/outputs
+      # User's config.yaml is respected
+      - ./config:/app/config
+    environment:
+      - PYTHONUNBUFFERED=1
+    # Run as root to allow masscan raw socket access
+    privileged: true
+    network_mode: host
+    entrypoint: ["reconGuru"]
+
+# Usage:
+#   docker compose run reconguru full example.com
+#   docker compose run reconguru subdomains example.com
+#   docker compose run reconguru portscan example.com --stealth
+#   docker compose run reconguru report example.com

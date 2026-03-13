@@ -1,0 +1,13 @@
+outputs/
+config/config.yaml
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.log
+.DS_Store
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
